@@ -1,0 +1,325 @@
+/* ====== Página de programación del festival ====== */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #fefcea, #f1da36);
+    color: #2c3e50;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #d35400;
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+h2 {
+    background: #f39c12;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-top: 40px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+li {
+    background: #fff8e1;
+    margin-bottom: 12px;
+    padding: 14px 18px;
+    border-left: 6px solid #6b2955;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    position: relative;
+    transition: transform 0.2s ease;
+}
+
+li:hover {
+    transform: translateY(-2px);
+}
+
+li strong {
+    color:#6b2955;
+}
+
+em {
+    font-style: italic;
+    color: #7f8c8d;
+}
+
+.principal {
+    background-color: #e74c3c;
+    color: white;
+    padding: 4px 8px;
+    font-size: 0.85em;
+    border-radius: 6px;
+    margin-left: 10px;
+}
+
+.en-curso {
+    background-color: #2ecc71;
+    color: white;
+    padding: 4px 8px;
+    font-size: 0.85em;
+    border-radius: 6px;
+    margin-left: 10px;
+}
+
+a {
+    text-decoration: none;
+    color: #e67e22;
+    display: inline-block;
+    margin-bottom: 20px;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+a:hover {
+    background-color: #e67e22;
+    color: white;
+}
+
+/* ====== Estilos para la página principal del festival ====== */
+
+
+body.inicio {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Fondo con imagen */
+    background: url('../images/fondo4 (2).jpg') no-repeat center center fixed;
+    background-size: cover; /* Reduces the size */
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* ====== Estilos para la página base del CRUD====== */
+.container {
+    background-color: rgba(0, 0, 0, 0.6);  /* fondo oscuro transparente */
+    padding: 3em;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    max-width: 600px;
+    width: 90%;
+    margin: 4em auto;
+    text-align: center;
+    color:white;
+    max-width: 900px;
+}
+
+strong {
+    color: #e67e22;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: #e67e22;
+    margin-bottom: 0.2em;
+}
+
+.subtitulo {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 1em;
+}
+
+.info p {
+    font-size: 1.1em;
+    margin: 0.5em 0;
+}
+
+.countdown h2 {
+    font-size: 1.5em;
+    color: #6b2955;
+    margin: 1.5em 0;
+}
+
+
+
+/* ====== botones====== */
+.btn-programacion {
+    background-color: #e67e22;
+    color: white;
+    text-decoration: none;
+    padding: 0.8em 1.5em;
+    border-radius: 8px;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+}
+
+.btn-programacion:hover,.btn-administracion:hover {
+    background-color:#6b2955;
+}
+
+
+.enlace {
+    /* Centra cualquier contenido inline (como textos y botones) */
+    text-align: center; 
+    /* Si usas mt-4, podrías necesitar un margen superior, aunque no afecta al centrado */
+    margin-top: 20px; 
+}
+
+.btn-administracion {
+    background-color: #e67e22;
+    color: white;
+    text-decoration: none;
+    padding: 0.8em 1.5em;
+    border-radius: 8px;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+    /* Asegúrate de que el botón sea inline-block para que text-align funcione bien y mantenga el padding */
+    display: inline-block; 
+}
+
+.btn.btn-success.mb-3 {
+    background-color: #6b2955;
+}
+
+.btn.btn-secondary.mt-3 {
+    background-color: #6b2955;
+}
+
+
+.tituloCrud {
+    text-align: center;
+    margin: 20px 0;
+    color: white;
+    background:#6b2955;
+}
+
+
+/* ====== AJUSTES PARA BOOTSTRAP DENTRO DEL CONTENEDOR CRUD (Mantiene el tema oscuro) ====== */
+
+/* Título de la sección CRUD (El botón grande anaranjado) */
+.crud-title-box {
+    background-color: #e67e22; /* Tu color naranja */
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Tablas de Bootstrap */
+.container .table {
+    /* Fondo transparente u oscuro para que se vea dentro del contenedor oscuro */
+    background-color: rgba(255, 255, 255, 0.9); /* Fondo blanco semi-transparente para contraste */
+    color: #2c3e50; /* Color oscuro para el texto de la tabla */
+    border-radius: 8px;
+    overflow: hidden; /* Asegura que el borde redondeado se aplique a toda la tabla */
+}
+
+/* Encabezados de tabla */
+.container .table thead {
+    background-color: #6b2955; /* Tu color de acento morado/vino */
+    color: white;
+}
+
+/* Filas rayadas (striped) para asegurar el contraste */
+.container .table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.95); /* Blanco ligeramente más sólido */
+}
+
+/* Formulario de Bootstrap (Campos de entrada) */
+.container .form-control {
+    background-color: rgba(255, 255, 255, 0.95); /* Fondo blanco semi-transparente */
+    border: 1px solid #6b2955; /* Borde con tu color de acento */
+    color: #2c3e50;
+}
+
+/* Etiquetas de formulario (labels) */
+.container label {
+    color: #e67e22; /* Resaltar las etiquetas con tu color naranja */
+    font-weight: bold;
+}
+
+/* Texto de ayuda (form-text) */
+.container .form-text {
+    color: #aaa !important; /* Asegurar que el texto de ayuda sea visible */
+}
+
+/* El enlace de 'Agregar nueva actuación' */
+.add-new-link {
+    display: inline-block;
+    color:#e67e22; /* Color verde para la acción de agregar */
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+}
+
+.add-new-link:hover {
+    color:#e67e22;
+}
+
+/* ====== Estilos para Mensajes de Alerta (Django Messages) ====== */
+
+/* Estilo general para asegurar visibilidad dentro del contenedor oscuro */
+.container .alert {
+    /* Forzar el texto blanco para que se vea sobre el fondo oscuro del .container */
+    color: white !important; 
+    border: none;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    margin-top: 15px; /* Separación del título */
+}
+
+/* Alerta de ÉXITO (Success) - Mensaje de eliminación */
+.container .alert-success {
+    background-color: #2ecc71; /* Verde brillante (tu color .en-curso) */
+}
+
+/* Alerta de ERROR (Danger) */
+.container .alert-danger {
+    background-color: #e74c3c; /* Rojo brillante (tu color .principal) */
+}
+
+/* Alerta de INFO/ADVERTENCIA */
+.container .alert-warning {
+    background-color: #f39c12; /* Naranja/Amarillo */
+    color: #2c3e50 !important; /* Texto oscuro para advertencias */
+}
+
+/* Asegurar que el botón de cerrar sea blanco */
+.container .alert .btn-close {
+    color: white !important;
+    filter: invert(1); /* Hace que el ícono 'x' sea blanco */
+}
+
+/* ====== AJUSTE PARA CHECKBOXES DE BOOTSTRAP (es_principal) ====== */
+
+.container .form-check {
+    /* 1. Limitar el ancho del contenedor del checkbox */
+    /* Hacemos que ocupe menos espacio que el 100% de los campos de texto */
+    max-width: 250px; 
+    
+    /* 2. Centrar el bloque del checkbox dentro de la columna */
+    /* Lo centramos usando margen automático */
+    margin-left: auto;
+    margin-right: auto;
+    
+    /* 3. Asegurar que el texto (label) sea visible */
+    text-align: left;
+    color: white; /* Para que el texto se vea sobre el fondo oscuro */
+    padding-left: 1.5em; /* Espacio para el checkbox */
+    margin-bottom: 1rem;
+}
+
+/* Opcional: Estilo para el input del checkbox en sí mismo */
+.container .form-check-input {
+    border-color: #e67e22; /* Color de borde de tu tema */
+}
+
+/* Asegurar que los campos no se vean afectados */
+.container .form-control {
+    max-width: none; /* Asegura que los campos de texto mantengan su ancho normal */
+}

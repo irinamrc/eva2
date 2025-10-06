@@ -1,0 +1,28 @@
+<!-- templates/festivalApp/home.html.PAGINA PRINCIPAL -->
+{% extends 'festivalApp/base.html' %}
+
+{% block title %}{{ festival.nombre }}{% endblock %}
+
+{% block body_class %}inicio{% endblock %}
+
+{% block header %}
+    {{ festival.nombre }}
+{% endblock %}
+
+{% block content %}
+    <p>{{ festival.descripcion|safe }}</p>
+    <section class="info">
+        <p><strong>📅 Fechas:</strong> {{ festival.fechas }}</p>
+        <p><strong>📍 Lugar:</strong> {{ festival.lugar }}</p>
+    </section>
+
+    <section class="countdown">
+        <h2>⏳ {{ countdown }}</h2>
+    </section>
+
+    <section class="enlace">
+        <a class="btn-programacion" href="{% url 'programacion' %}">🎶 Ver programación completa</a>
+    </section>
+
+    
+{% endblock %}

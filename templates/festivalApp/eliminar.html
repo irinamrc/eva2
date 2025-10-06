@@ -1,0 +1,16 @@
+{% extends 'festivalApp/base.html' %}
+
+{% block title %}Eliminar Actuacion{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Eliminar Actuación</h2>
+    <p>¿Estás seguro que deseas eliminar la actuación <strong>{{ actuacion.nombre_artista }}</strong>?</p> 
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button><br><br>
+        <a href="{% url 'listado_actuacion' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

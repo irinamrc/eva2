@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Programación del Festival</title>
+    {% load static %} <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+ 
+</head>
+<body>
+    <h1>Programación</h1>
+    <p><a href="{% url 'home' %}">← Volver a la página principal</a></p>
+
+    {% for dia, presentaciones in programacion.items %}
+    <h2>{{ dia }}</h2>
+    <ul>
+        {% for show in presentaciones %}
+            <li>
+                <strong>{{ show.hora_inicio }} - {{ show.hora_fin }}</strong>:
+                {{ show.artista }} en el escenario <em>{{ show.escenario }}</em>
+
+                {% if show.principal %}
+                    ⭐ <strong>Artista Principal</strong>
+                {% endif %}
+
+                {% if show.en_curso %}
+                    🟢 <strong>En curso ahora</strong>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endfor %}
+
+<h2>🌤️ Pronóstico del Clima en Santiago de Chile</h2>
+{% if clima %}
+    <ul>
+        {% for item in clima %}
+            <li>
+                <strong>{{ item.fecha }}</strong>: {{ item.descripcion }}, {{ item.temperatura }}°C
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No se pudo obtener el pronóstico del clima.</p>
+{% endif %}
+<br>
+
+
+<h2 class="tituloCrud">🎉Administra tu asistencia al festival aquí 🎉</h2><br>
+
+<section class="enlace mt-4">
+    <a class="btn-administracion" href="{% url 'listado_actuacion' %}">🛠️ Administrar Actuaciones</a>
+</section>
+
+</body>
+</html>
+
+
+
+
+<!--<!DOCTYPE html>
+<html>
+<head>
+    <title>Programación del Festival</title>
+    {% load static %}  esto me carga los archivos estaticos 
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+ 
+</head>
+<body>
+    <h1>Programación</h1>
+    <p><a href="{% url 'home' %}">← Volver a la página principal</a></p>
+
+    {% for dia, presentaciones in programacion.items %}
+    <h2>{{ dia }}</h2>
+    <ul>
+        {% for show in presentaciones %}
+            <li>
+                <strong>{{ show.hora_inicio }} - {{ show.hora_fin }}</strong>:
+                {{ show.artista }} en el escenario <em>{{ show.escenario }}</em>
+
+                {% if show.principal %}
+                    ⭐ <strong>Artista Principal</strong>
+                {% endif %}
+
+                {% if show.en_curso %}
+                    🟢 <strong>En curso ahora</strong>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endfor %}
+
+<h2>🌤️ Pronóstico del Clima en Santiago de Chile</h2>
+{% if clima %}
+    <ul>
+        {% for item in clima %}
+            <li>
+                <strong>{{ item.fecha }}</strong>: {{ item.descripcion }}, {{ item.temperatura }}°C
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No se pudo obtener el pronóstico del clima.</p>
+
+
+
+
+{% endif %}
+
+</body>
+</html>
+
+

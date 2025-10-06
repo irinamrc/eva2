@@ -1,0 +1,50 @@
+{% extends 'festivalApp/base.html' %}
+
+{% load widget_tweaks %}
+
+{% block title %}Editar Actuación{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 mt-5"> 
+        <h2 class="mb-4">Editar Actuación</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            {% for field in form %}
+                {% if field.name != 'es_principal' %}
+                    <div class="mb-3">
+                        {{ field.label_tag }}
+                        
+                        {% render_field field class="form-control" %} 
+                        
+                        {% for error in field.errors %}
+                            <small class="text-danger d-block">{{ error }}</small>
+                        {% endfor %}
+                        
+                        {% if field.help_text %}
+                            <small class="form-text text-muted">{{ field.help_text }}</small>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <div class="mb-3 form-check text-center">
+                
+                {% render_field form.es_principal class="form-check-input" %}
+                
+                <label class="form-check-label" for="{{ form.es_principal.id_for_label }}">
+                    {{ form.es_principal.label }}
+                </label>
+                
+                {% for error in form.es_principal.errors %}
+                    <small class="text-danger d-block">{{ error }}</small>
+                {% endfor %}
+            </div>
+            <button type="submit" class="btn btn-warning mt-3">Actualizar</button><br><br>
+            <a href="{% url 'listado_actuacion' %}" class="btn btn-secondary mt-3">← Volver al Listado</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
