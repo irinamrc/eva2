@@ -2,7 +2,6 @@ from django.db import models
 
 
 
-
 class Actuacion(models.Model):
     # Campos que describen la presentación
     nombre_artista = models.CharField( # Se usa snake_case: nombre_artista

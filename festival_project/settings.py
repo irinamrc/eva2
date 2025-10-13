@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 import os
+from datetime import timedelta  # <--- ¡Añade esta línea!
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -38,6 +39,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',          #recordar instalar pip install djangorestframework
+    'rest_framework_simplejwt', #
     'festivalApp',
     'widget_tweaks', # Para personalizar formularios en plantillas
 ]
@@ -133,4 +136,38 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR,'static')]
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# -------------------------------------------------------------
+# CONFIGURACIÓN DE DJANGO REST FRAMEWORK (CORREGIDO)
+# -------------------------------------------------------------
+REST_FRAMEWORK = {
+    # 1. Clases de autenticación
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+        # 'rest_framework.authentication.SessionAuthentication',
+        # 'rest_framework.authentication.BasicAuthentication',
+    ],
+
+    # 2. Permisos por defecto
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.AllowAny', # Acceso libre para la API
+    ],
+    
+    # 3. Paginación por defecto
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 10, # Muestra 10 elementos por página
+} # <--- CORREGIDO: Llave de cierre añadida
+
+SIMPLE_JWT = {
+    # Configurar el tiempo de vida de los tokens
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60), # Token de Acceso válido por 60 minutos
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),     # Token de Refresh válido por 1 día
+    # ... (otras configuraciones de seguridad/algoritmos)
+}
+
+# Static files (CSS, JavaScript, Images)
+STATIC_URL = 'static/'
+STATICFILES_DIRS = [os.path.join(BASE_DIR,'static')]
+
+# Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
